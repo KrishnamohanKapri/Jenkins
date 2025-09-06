@@ -13,7 +13,11 @@ pipeline {
         }
         stage('Test') {
             steps {
-                echo 'Testing..'
+                echo 'Running verification script...'
+                // Make the script executable
+                sh 'chmod +x verify.sh'
+                // Execute the script and check its output in the console
+                sh './verify.sh'
             }
         }
         stage('Deploy') {
